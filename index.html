@@ -1,1 +1,58 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101511"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><title>REPCRAFT</title></head><body><header><small>PRIVATE TRAINING SYSTEM</small><h1>REPCRAFT</h1></header><nav><button data-view="today" class="active">Today</button><button data-view="plan">Plan</button><button data-view="log">Progress</button><button data-view="backup">Backup</button></nav><main><section id="today" class="view active"><div class="panel"><small>YOUR BASELINE</small><div class="metrics"><div><b id="p">3</b><span>Pull-ups</span></div><div><b id="u">13</b><span>Push-ups</span></div><div><b id="s">15</b><span>Squats</span></div></div><p>Targets: 20 strict pull-ups · 50 push-ups · 50 squats</p></div><h2>Today's session</h2><div id="todaywork"></div><button id="toPlan" class="primary">Open weekly plan</button><p class="hint">Keep 2–3 clean reps in reserve. No daily max tests.</p></section><section id="plan" class="view"><h2>Weekly training plan</h2><div id="weekly"></div><h2>Skill pathways</h2><div id="skills"></div></section><section id="log" class="view"><h2>Record a test or session</h2><form id="form" class="panel"><label>Date<input id="date" type="date" required></label><label>Strict pull-ups<input id="pull" type="number" min="0" value="3" required></label><label>Push-ups<input id="push" type="number" min="0" value="13" required></label><label>Squats<input id="squat" type="number" min="0" value="15" required></label><label>Notes<textarea id="notes" rows="3"></textarea></label><button class="primary">Save entry</button></form><h2>History</h2><div id="history"></div></section><section id="backup" class="view"><h2>Local data</h2><div class="panel"><p>Your records stay in this browser on this device. No account, analytics or remote workout database.</p><button id="export" class="primary">Export JSON backup</button><label>Restore JSON backup<input id="import" type="file" accept="application/json"></label><button id="csv">Export CSV</button><p class="hint">Export backups regularly. Clearing Vanadium site data can erase workout history. GitHub Pages hosts the app code, not your private records.</p></div></section></main><footer>REPCRAFT · LOCAL-FIRST · OFFLINE READY</footer><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101511"><meta name="description" content="Private adaptive hybrid gymnastics, calisthenics and strength tracker">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><title>REPCRAFT FINAL</title>
+</head>
+<body>
+<header><div><small>PRIVATE HYBRID TRAINING SYSTEM · FINAL</small><h1>REPCRAFT</h1><p class="sub">Gym strength × gymnastics basics × calisthenics</p></div><span class="local">● LOCAL</span></header>
+<nav>
+<button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="plan">Plan</button><button class="tab" data-tab="log">Log</button><button class="tab" data-tab="coach">Coach</button><button class="tab" data-tab="history">History</button><button class="tab" data-tab="backup">Backup</button>
+</nav>
+<main>
+<section id="today" class="view active">
+ <div class="panel"><div class="row"><small>BASELINE → TARGET</small><span id="countdown" class="pill"></span></div>
+  <div class="metrics"><div><b id="vPull">3</b><span>Pull-ups</span><em>Goal 10</em></div><div><b id="vPush">13</b><span>Push-ups</span><em>Goal 40</em></div><div><b id="vSquat">15</b><span>Squats</span><em>Goal 50</em></div><div><b id="vLsit">0s</b><span>L-sit</span><em>Goal 15–20s</em></div></div>
+  <p class="muted">Target window: 31 January–15 February 2027. Ambitious; the app adjusts training to your logged performance rather than guaranteeing the result.</p>
+ </div>
+ <div class="row"><h2>Today's session</h2><span id="todayLabel" class="pill"></span></div><div id="todayPlan"></div>
+ <div class="panel"><h3>Session readiness</h3><p class="muted">Before training, rate your energy and soreness. If energy is low or soreness is high, reduce work as the coach advises.</p>
+ <div class="two"><label>Energy<select id="energy"><option value="3">Good</option><option value="2">Okay</option><option value="1">Low</option></select></label><label>Soreness<select id="soreness"><option value="1">Low</option><option value="2">Moderate</option><option value="3">High</option></select></label></div><button id="readiness" class="primary">Get today's adjustment</button><p id="readinessResult" class="feedback"></p></div>
+</section>
+<section id="plan" class="view">
+ <h2>Four-day hybrid programme</h2><p class="muted">Skill practice first while fresh; strength work supports the skills. Keep most sets at RPE 6–8, with 2–3 reps in reserve.</p><div id="weekly"></div>
+ <h2>Gymnastics foundations</h2><div id="gymSkills"></div>
+ <div class="panel"><h3>Progression principles</h3><ul><li>Never grind pull-ups or push-ups to failure during regular sessions.</li><li>Use full, repeatable range of motion; stop for sharp pain.</li><li>Increase only one variable at a time: reps, sets, load or leverage.</li><li>Every fourth week is lower-volume if fatigue accumulates.</li><li>Test max reps only every 2–3 weeks, after recovery.</li></ul></div>
+</section>
+<section id="log" class="view">
+ <h2>Log a training set / exercise</h2>
+ <form id="exerciseForm" class="panel">
+  <label>Date<input id="exDate" type="date" required></label>
+  <label>Session<select id="exSession"><option>Monday · Upper pull</option><option>Tuesday · Lower strength</option><option>Thursday · Upper push</option><option>Saturday · Lower endurance</option><option>Skill / mobility</option><option>Other</option></select></label>
+  <label>Exercise<input id="exName" list="exerciseOptions" placeholder="e.g. Strict pull-up" required><datalist id="exerciseOptions"><option>Strict pull-up</option><option>Band-assisted pull-up</option><option>Negative pull-up</option><option>Scapular pull-up</option><option>Lat pulldown</option><option>Chest-supported row</option><option>Bench press</option><option>Push-up</option><option>Incline push-up</option><option>Diamond push-up</option><option>Pike push-up</option><option>Back squat</option><option>Romanian deadlift</option><option>Leg press</option><option>Bulgarian split squat</option><option>Bodyweight squat</option><option>Assisted pistol squat</option><option>Dead bug</option><option>Hollow hold</option><option>Parallette support hold</option><option>Tuck L-sit</option><option>One-leg L-sit</option><option>Full L-sit</option><option>Band face pull</option><option>Dip</option></datalist></label>
+  <div class="two"><label>External load (kg)<input id="exLoad" type="number" min="0" step="0.5" value="0"></label><label>Sets<input id="exSets" type="number" min="1" max="20" value="3" required></label></div>
+  <label>Reps / seconds per set<input id="exReps" placeholder="e.g. 2,2,1 or 12 sec,10 sec" required></label>
+  <div class="two"><label>RPE (1–10)<input id="exRpe" type="number" min="1" max="10" step="0.5" placeholder="7"></label><label>Rest (seconds)<input id="exRest" type="number" min="0" value="120"></label></div>
+  <label>Notes / band assistance / technique<textarea id="exNotes" rows="2"></textarea></label>
+  <button class="primary">Save training entry</button>
+ </form>
+ <h2>Log a benchmark test</h2>
+ <form id="testForm" class="panel">
+  <label>Date<input id="testDate" type="date" required></label>
+  <div class="two"><label>Strict pull-ups<input id="testPull" type="number" min="0" value="3"></label><label>Push-ups<input id="testPush" type="number" min="0" value="13"></label></div>
+  <div class="two"><label>Bodyweight squats<input id="testSquat" type="number" min="0" value="15"></label><label>Best L-sit hold (sec)<input id="testLsit" type="number" min="0" value="0"></label></div>
+  <label>Test notes<textarea id="testNotes" rows="2" placeholder="Strict range, form, fatigue…"></textarea></label><button class="primary">Save benchmark</button>
+ </form>
+</section>
+<section id="coach" class="view">
+ <h2>Automatic progression coach</h2>
+ <div class="panel"><p>The coach reviews your recent entries and suggests the next step. It uses conservative rules: progress after clean completion at manageable effort; repeat or reduce if effort is high or recovery is poor.</p><button id="makeAdvice" class="primary">Generate my next-step recommendations</button><div id="advice"></div></div>
+ <h2>Target readiness</h2><div id="readinessBars" class="panel"></div>
+ <div class="panel"><h3>Weekly adjustment rules</h3><ul><li>Two successful exposures in a row at RPE 7 or below: add 1 total rep or a small load increase.</li><li>RPE 8–9, missed reps or form breakdown: repeat the same prescription; reduce 1 set if needed.</li><li>High soreness / poor sleep: reduce session sets by 30–50%, keep easy technique only.</li><li>Do not add weighted pull-ups until you can perform at least 8–10 clean strict reps.</li></ul></div>
+</section>
+<section id="history" class="view"><h2>Training history</h2><div id="historyContent"></div></section>
+<section id="backup" class="view"><h2>Private data & backup</h2><div class="panel"><p>Your training records stay in this browser on this device. The app has no account, analytics, advertising or remote workout database.</p><button id="exportJson" class="primary">Export complete JSON backup</button><label>Restore REPCRAFT backup<input id="importJson" type="file" accept="application/json"></label><button id="exportCsv" class="secondary">Export training CSV</button><p class="muted small">Export before changing browser, clearing site data or reinstalling. GitHub hosts the app code, not your personal logs.</p><button id="resetData" class="danger">Delete all local records</button></div></section>
+</main><footer>REPCRAFT FINAL · LOCAL-FIRST · OFFLINE READY</footer>
+<script src="app.js"></script>
+</body></html>
