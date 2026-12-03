@@ -1,0 +1,9 @@
+{
+  "name": "REPCRAFT",
+  "short_name": "REPCRAFT",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101511",
+  "theme_color": "#101511",
+  "description": "Private offline calisthenics and gym tracker"
+}
